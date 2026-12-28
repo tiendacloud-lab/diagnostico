@@ -22,15 +22,30 @@ jobs:
       - name: Correr las pruebas
         run: npm test
 
-  todo-verde:
+  comentar:
     needs: [pruebas]
+    if: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMERO: ${{ github.event.number }}
+    steps:
+      - name: Avisar en el pull request
+        run: gh pr comment "$NUMERO" --edit-last --create-if-none --body "Pruebas en verde"
+
+  todo-verde:
+    needs: [pruebas, comentar]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Revisar que todos terminaron bien
+      - name: Revisar que ninguno falló
         env:
           RESULTADOS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "Resultados: $RESULTADOS"
-          for r in $RESULTADOS; do [ "$r" = "success" ] || exit 1; done
+          for r in $RESULTADOS; do case "$r" in success|skipped) ;; *) exit 1 ;; esac; done # en main, comentar se salta
