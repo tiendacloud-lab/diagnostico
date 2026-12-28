@@ -1,0 +1,7 @@
+{
+  "name": "cobros",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Cobros con cupón de TiendaCloud (repositorio para practicar diagnóstico)",
+  "scripts": { "test": "node --test" }
+}

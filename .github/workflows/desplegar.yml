@@ -1,0 +1,21 @@
+name: Desplegar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  produccion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comprobar la clave del banco
+        env:
+          BANCO_CLAVE: ${{ secrets.BANCO_CLAVE }}
+        run: |
+          [ -n "$BANCO_CLAVE" ] || { echo "::error::BANCO_CLAVE llegó vacía"; exit 1; }
+          echo "Clave recibida: ${#BANCO_CLAVE} letras"
+      - name: Desplegar
+        run: echo "cobros desplegado en produccion"
