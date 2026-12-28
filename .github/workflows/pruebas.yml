@@ -37,7 +37,7 @@ jobs:
       - name: Avisar en el pull request
         run: gh pr comment "$NUMERO" --edit-last --create-if-none --body "Pruebas en verde"
 
-  todo-listo:
+  todo-verde:
     needs: [pruebas, comentar]
     if: ${{ always() }}
     runs-on: ubuntu-latest
